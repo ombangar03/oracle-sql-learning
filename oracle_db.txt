@@ -1,0 +1,269 @@
+--Write an SQL query to retrieve the employee name, salary and city of all employees who earn more than 60,000.
+
+select employee_name, salary, city
+from employees
+where salary > 60000
+order by salary desc;
+
+
+--Multiple filtering conditions
+--Write an SQL query to retrieve employees who satisfy the following requirements:
+--- Employee must belong to either Pune or Mumbai.
+--- Salary must be greater than or equal to 65,000.
+--- Display only employee_name, city and salary.
+--- Sort the results by salary in ascending order.
+
+select employee_name, city, salary
+from employees 
+where (city = 'Pune' OR city = 'Mumbai') and salary >= 65000
+Order by salary ASC;
+
+
+--NULL handling
+--Write an SQL query to retrieve all employees who do not have a manager but belong to a department.
+--Requirements:
+--- Display employee_id, employee_name, department_id and manager_id.
+--- Exclude employees who do not belong to any department.
+--- Sort by employee_id in ascending order.
+--Table: employees
+
+SELECT employee_id, employee_name, department_id, manager_id
+from employees 
+where manager_id is null and department_id is not null
+order by employee_id ASC;
+
+
+-----------------------------------------------------------------------
+Why do we need databases?
+Databases help us achieve efficient data retrieval, data security, consistency, controlled concurrent access, 
+backup and recovery, and management of large amounts of information.
+-----------------------------------------------------------------------------
+What is DBMS?
+DBMS stands for Database Management System.
+
+It is software that allows users and applications to create, access, 
+modify and manage databases.
+
+A database contains the actual data, while a DBMS provides the mechanisms to manage that data.
+
+---------------------------------------------------------------------------------------
+What is RDBMS?
+RDBMS stands for Relational Database Management System.
+
+It is a type of DBMS based on the relational model, where data is represented 
+using tables consisting of rows and columns.
+
+Relationships between tables can be established using keys, 
+and constraints can be used to enforce data integrity.
+--------------------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------------------
+* Important interview point: Every RDBMS is a DBMS, but not every DBMS is an RDBMS.
+----------------------------------------------------------------------------------------------------
+What is SQL?
+SQL stands for Structured Query Language.
+
+Why is SQL called a declarative language?
+In SQL, we generally specify what we want, 
+rather than specifying exactly how the database should retrieve it.
+It is a standardized, primarily declarative language used to interact with relational databases.
+
+--------------------------------------------------------------------------------------------------------------
+
+nterview-ready answer
+You can frame your answer like this:
+
+Database: A database is an organized collection of data that can be easily accessed,
+ managed and updated. For example, an employee database that stores employee and department information.
+
+DBMS: A Database Management System is software used to create, retrieve,
+ update and manage data in a database.
+ It also handles user requests, security and data management. 
+ Examples include MongoDB and Oracle Database.
+
+RDBMS: A Relational Database Management System is a type of DBMS based on the relational data model. 
+It organizes data into tables consisting of rows and columns,
+ establishes relationships using keys and maintains data integrity using constraints. 
+Examples include Oracle Database, MySQL and PostgreSQL.
+
+In short: Every RDBMS is a DBMS, but not every DBMS is an RDBMS.
+
+------------------------------------------------------------------------------------------------------------------------
+
+Oracle Database is the actual Relational Database Management System (RDBMS) installed on your computer.
+It is responsible for storing, managing, protecting and processing your data.
+
+Oracle Database is responsible for:
+- Storing tables and records.
+- Executing SQL queries.
+- Managing users and permissions.
+- Enforcing primary and foreign key constraints.
+- Managing transactions.
+- Maintaining data integrity.
+It can run in the background even when you close SQL Developer.
+
+Oracle SQL Developer is a graphical development tool (GUI) 
+that allows you to connect to and interact with Oracle Database.
+It provides a convenient interface for writing queries and viewing results.
+
+SQL Developer does not itself store your employee records.
+It sends your requests to Oracle Database and displays the results returned by it.
+
+You
+Write a SQL query
+|
+Oracle SQL Developer
+Sends the query to the database SELECT * FROM employees;
+|
+SQL request ↓ ↑ Query results: 
+|
+Oracle Database 26ai
+Validates, processes and executes the query
+|
+EMPLOYEES                 
+10 records , DEPARTMENTS  4 records   
+|
+Results displayed through SQL Developer   
+
+
+
+Can we use Oracle Database without SQL Developer?
+Yes, absolutely!
+
+You can connect to the same Oracle Database using different client applications.
+-------------------------------------------------------------------------------------------------------
+Interview-ready answer
+SQL: A standardized language used to retrieve, manipulate and manage data in relational databases.
+
+Oracle Database: A relational database management system that stores and manages data,
+executes SQL queries and maintains data integrity.
+
+When we execute a query in SQL Developer, it sends the query to Oracle Database. 
+Oracle processes the query and returns the results, 
+which SQL Developer displays to the user.
+===============================================================================================================
+Declarative vs Procedural languages
+This is another important SQL fundamental and a commonly asked interview question
+
+* 1. Declarative language
+A declarative language focuses on what result you want, 
+rather than how to obtain that result. SQL is primarily a declarative language.
+You do not explicitly specify how Oracle should search through the records. 
+Oracle's query optimizer determines an execution plan.
+
+Procedural language
+A procedural approach focuses on how to achieve the desired result,
+by specifying a sequence of instructions.
+
+For the same employee filtering problem, a procedural approach might look like this:
+1. Read the employee records.
+2. Iterate through each employee.
+3. Check whether their salary exceeds 60000.
+4. If true, display their name and salary.
+5. Repeat until all employees are checked.
+
+
+Declarative	                                    Procedural
+Focuses on what to achieve	                     Focuses on how to achieve it
+Specifies the desired result	               Specifies a sequence of instructions
+Execution details are largely abstracted	     Execution flow is explicitly defined
+Example: SQL	                                      Example: PL/SQL procedural blocks
+
+
+Interview-ready answer
+SQL is a declarative language because we specify what result we want rather than how to obtain it. 
+The database engine determines how to execute the query and returns the requested result.
+
+
+
+Why is this design useful?
+Benefit	                       Explanation
+Reduced redundancy	Avoids storing the same department name repeatedly.
+Data consistency	Employees reference the same department record.
+Easier maintenance	Department details can be updated in one place.
+Data integrity	     Foreign key constraints can prevent invalid department references.
+
+---------------------------------------------------------------------------------------------------
+
+Term	                       Meaning
+Data redundancy	             Unnecessary repetition of the same data.
+Data inconsistency	           Different records contain conflicting information about the same entity.
+Update anomaly	               Problems caused by having to update the same information in multiple places.
+Normalization	               Organizing data to reduce redundancy and prevent data anomalies.
+
+Interview-ready answer
+Scenario B is better because maintaining separate related tables reduces data redundancy,
+prevents update anomalies and improves data consistency. 
+Instead of updating four employee records, 
+we only need to update one department record.
+
+=========================================================================================================
+Lesson 2: Tables, Rows, Columns and Schemas
+
+1. What is a table?
+A table is a database object that organizes related data into rows and columns.
+--------------------------------------------------------------------------------------------------------------
+2. What is a row?
+A row represents an individual record in a table. 
+It is also known as a tuple in relational database terminology.
+----------------------------------------------------------------------------------------------------
+3. What is a column?
+A column represents a particular attribute or property of the records stored in a table.
+
+It is also commonly called a field or attribute.
+-------------------------------------------------------------------------------------------------------
+4. What is a schema?
+This is a particularly important concept in Oracle.
+
+A schema is a logical collection of database objects owned by a database user.
+
+A schema can contain tables, views, indexes, sequences, procedures, functions, triggers and other database objects.
+every database user has an associated schema with the same name.
+---------------------------------------------------------------------------------------------------------------------
+5. Difference between a user and a schema:
+Although Oracle users and schemas share the same name, they represent different concepts.   
+User	                               Schema
+Database account	                        Logical collection of database objects
+Used for authentication	                      Used to organize database objects
+Has credentials and privileges	                Contains tables, views and other objects
+Example: SQL_PRACTICE account	                       Example: SQL_PRACTICE-owned tables
+
+
+SELECT * FROM schema_name.table_name;
+The above is a syntax template, not an executable query.
+
+-----------------------------------------------------------------------------------------------------
+DESC employees;
+DESC (short for DESCRIBE) is a client command supported by tools such as SQL Developer and SQL*Plus.
+It displays a table's structure, including column names, data types and nullability.
+
+-- Exercise 2 — Describe the departments table
+DESC departments;
+
+-- Exercise 3 — Retrieve data using a schema-qualified name
+select * from SQL_PRACTICE.EMPLOYEES;
+
+-- Exercise 4 — Identify the current schema
+SELECT SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA') AS schema_name
+FROM dual;
+---------------------------------------------------------------------------------------------------------
+ALTER SESSION SET CURRENT_SCHEMA = HR_PRACTICE;
+This command only changes the current schema for resolving unqualified object names.
+It does not change the authenticated user.
+
+Authentication vs Authorization
+You mentioned that authentication would be required to access the table. The correct technical term here is authorization.
+
+Authentication	                   Authorization
+Who are you?	                            What are you allowed to do?
+Verifies your identity	                    Verifies your permissions
+Example: Username and password	              Example: SELECT privilege
+Usually occurs during login	                    Checked when accessing protected objects
+
+----------------------------------------------------------------------------------------------------
+Golden rules to remember
+- User: Determines who you are.
+- Current schema: Determines where Oracle initially looks for unqualified object names.
+- Explicit schema name: Determines which schema you are directly referencing.
+- Privileges: Determine whether you are allowed to perform an operation.

@@ -31,3 +31,45 @@ SELECT employee_id, employee_name, department_id, manager_id
 from employees 
 where manager_id is null and department_id is not null
 order by employee_id ASC;
+
+-- ############################################################################
+
+-- Identify your current database user
+
+-- select user from dual;
+
+-- Identify your current pluggable database
+-- SELECT SYS_CONTEXT('USERENV', 'CON_NAME') AS database_name
+-- FROM dual;
+
+
+-- Identify the tables owned by your current user
+-- USER_TABLES is an Oracle data dictionary view 
+-- that provides information about relational tables owned by the current user.
+-- select table_name
+-- from user_table;
+
+SELECT * FROM employees;
+
+
+-- SELECT table_name
+-- FROM user_tables;
+
+-- Exercise 1 — Describe the employees table
+DESC employees;
+
+-- Exercise 2 — Describe the departments table
+DESC departments;
+
+-- Exercise 3 — Retrieve data using a schema-qualified name
+select * from SQL_PRACTICE.EMPLOYEES;
+
+-- Exercise 4 — Identify the current schema
+SELECT SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA') AS schema_name
+FROM dual;
+
+
+-- Lesson 2 — Final practical exercises
+-- Now that your conceptual understanding is clear, 
+-- open your actual SQL_PRACTICE connection and execute these four commands individually.
+
