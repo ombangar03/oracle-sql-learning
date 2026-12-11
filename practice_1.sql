@@ -45,3 +45,44 @@ select *
 from EMPLOYEES
 order by SALARY desc
 fetch first 3 rows only;
+
+-- Retrieve employees who live in Pune and earn more than 60,000
+select EMPLOYEE_NAME, city, salary
+from 
+EMPLOYEES 
+where city = 'Pune' and salary > 60000;
+
+-- Retrieve employees who do not live in Pune or Mumbai.
+select EMPLOYEE_NAME, CITY 
+from EMPLOYEES
+where city NOT IN ('Pune', 'Mumbai');
+SELECT employee_name, city
+FROM employees
+WHERE city <> 'Pune'
+  AND city <> 'Mumbai';
+-- city != 'Pune' 
+--         and city != 'Mumbai';
+
+-- Retrieve employees whose salary is outside the inclusive range of 50,000 to 80,000.
+SELECT employee_name, salary 
+from EMPLOYEES 
+where salary not between 50000 and 80000;
+
+--Retrieve employees whose names end with the letter 'a'.
+select * from EMPLOYEES
+where employee_name like '%a';
+
+-- Retrieve employees whose names contain the letter 'a' anywhere.
+select * from EMPLOYEES
+where employee_name LIKE '%a%';
+
+-- Pattern	Meaning
+-- 'a%'	Starts with a
+-- '%a'	Ends with a
+-- '%a%'	Contains a
+-- '_a%'	Second character is a
+-- 'a_'	Exactly two characters, starting with a
+-- '____'	Exactly four characters
+-- 'a%a'	Starts and ends with a
+
+
